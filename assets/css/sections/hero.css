@@ -1,0 +1,329 @@
+/* ==========================================================================
+   Sección: hero (portada)
+   Tamaños verticales en vh: en escritorio todo el diseño cabe en una pantalla.
+   ========================================================================== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: var(--hero-h);
+  padding: clamp(88px, 9.4vh, 150px) 0 clamp(40px, 5vh, 100px);
+  isolation: isolate;
+  background: #e9f0fc;
+}
+
+/* Fondo: oficina clara desenfocada + velo blanco-azulado (más denso a la izquierda
+   para que el texto se lea, como en el diseño). */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero::before {
+  inset: -20px;
+  background: url("../../img/fondo-oficina.jpg") center 40% / cover no-repeat;
+  filter: blur(6px) saturate(1.25) brightness(1.04);
+}
+
+.hero::after {
+  background:
+    linear-gradient(90deg,
+      rgba(247, 250, 255, 0.93) 0%,
+      rgba(247, 250, 255, 0.84) 32%,
+      rgba(233, 241, 255, 0.45) 55%,
+      rgba(233, 241, 255, 0.28) 100%),
+    linear-gradient(180deg, rgba(196, 216, 255, 0.28), rgba(255, 255, 255, 0.12));
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero__content {
+  max-width: clamp(560px, 40vw, 760px);
+}
+
+/* Foto del asesor */
+.hero__media {
+  position: absolute;
+  z-index: 1;
+  top: clamp(56px, 6vh, 90px);
+  bottom: 0;
+  left: 45%;
+  width: 31vw;
+  margin: 0;
+  /* El desvanecido va en el contenedor: así foto, velo y escudo se funden juntos */
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0, #000 18%, #000 84%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 8%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0, #000 18%, #000 84%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 8%, #000 84%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 0;
+  /* Foto más viva y luminosa para igualar el diseño */
+  filter: brightness(1.06) contrast(1.08) saturate(1.2);
+}
+
+/* Velo azulado sobre los bordes de la foto para fundirla con el fondo */
+.hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 80% at 60% 45%, transparent 50%, rgba(226, 237, 255, 0.35) 100%);
+  pointer-events: none;
+}
+
+.hero__shield {
+  position: absolute;
+  top: 10%;
+  left: 2%;
+  width: 30%;
+  height: auto;
+  filter: drop-shadow(0 10px 24px rgba(29, 79, 209, 0.3));
+}
+
+/* Curvas navy/dorado a la derecha */
+.hero__swoosh {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  width: 30%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero__tagline {
+  position: absolute;
+  z-index: 2;
+  top: clamp(96px, 12vh, 200px);
+  right: 13.5vw;
+  font-family: var(--font-script);
+  font-size: clamp(1.7rem, min(2.4vw, 4.4vh), 2.6rem);
+  line-height: 1.15;
+  color: var(--ink);
+  text-align: right;
+  transform: rotate(-8deg);
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.8);
+}
+
+.hero__tagline span {
+  display: block;
+}
+
+.hero__tagline em {
+  font-style: normal;
+  color: var(--gold-500);
+}
+
+.hero__tagline svg {
+  width: 85%;
+  height: 14px;
+  margin: 2px 0 0 auto;
+}
+
+/* Ola inferior que separa con la siguiente sección */
+.hero__wave {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(40px, 7vh, 90px);
+}
+
+/* Contenido */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge .icon {
+  width: 20px;
+  height: 20px;
+  fill: var(--ink);
+  stroke: #fff;
+}
+
+.hero__title {
+  margin-top: clamp(6px, 1.2vh, 16px);
+  font-size: clamp(2.6rem, min(5.2vw, 8.6vh), 6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.hero__title span {
+  color: var(--gold-500);
+}
+
+.hero__subtitle {
+  margin-top: clamp(4px, 1vh, 14px);
+  font-size: clamp(1.3rem, min(2vw, 3.2vh), 2.3rem);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.hero__lead {
+  max-width: 30em;
+  margin-top: clamp(6px, 1.3vh, 18px);
+  font-size: clamp(1rem, min(1.15vw, 2vh), 1.35rem);
+  color: var(--ink);
+}
+
+.hero__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 0;
+  margin: clamp(10px, 2vh, 30px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 16px;
+  margin-right: 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.hero__feature:not(:last-child) {
+  border-right: 1.5px solid #b9c6e4;
+}
+
+.hero__feature:last-child {
+  margin-right: 0;
+  padding-right: 0;
+}
+
+.hero__feature small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.hero__feature .icon {
+  width: 30px;
+  height: 30px;
+  color: var(--ink);
+}
+
+.hero__feature .icon--solid {
+  fill: var(--ink);
+  stroke: #fff;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: clamp(12px, 2.4vh, 36px);
+}
+
+.hero__actions .btn {
+  min-width: 200px;
+  min-height: clamp(42px, 5vh, 58px);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1180px) {
+  .hero__tagline {
+    font-size: 1.7rem;
+    top: 140px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .hero__media {
+    left: auto;
+    right: 0;
+    width: 40vw;
+  }
+
+  .hero__tagline {
+    display: none;
+  }
+
+  .hero__content {
+    max-width: 54%;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 116px 0 70px;
+  }
+
+  .hero__inner {
+    order: -1;
+  }
+
+  .hero__content {
+    max-width: none;
+  }
+
+  .hero__media {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: min(100% - 32px, 440px);
+    aspect-ratio: 1;
+    margin: 28px auto 0;
+  }
+
+  .hero__swoosh {
+    display: none;
+  }
+
+  .hero__wave {
+    height: 50px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero__feature {
+    flex: 1 1 100%;
+    border-right: 0 !important;
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  .hero__actions {
+    gap: 12px;
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 100%;
+  }
+}

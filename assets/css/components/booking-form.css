@@ -1,0 +1,175 @@
+/* ==========================================================================
+   Componente: tarjeta "Agenda tu asesoría"
+   ========================================================================== */
+.booking {
+  position: relative;
+  z-index: 3;
+  padding: clamp(14px, 2vh, 24px) clamp(16px, 1.2vw, 24px);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--gold-500);
+  background: linear-gradient(180deg, var(--navy-700), var(--navy-900));
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+}
+
+.booking__head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: clamp(10px, 1.6vh, 20px);
+}
+
+.booking__head > .icon {
+  width: 46px;
+  height: 46px;
+  color: var(--gold-500);
+  stroke-width: 1.8;
+}
+
+.booking__title {
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.booking__text {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--on-dark-muted);
+}
+
+.booking__form {
+  display: grid;
+  gap: clamp(6px, 0.9vh, 12px);
+}
+
+.field {
+  position: relative;
+}
+
+.field__icon {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  height: var(--field-h);
+  width: 18px;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.field__control {
+  width: 100%;
+  height: var(--field-h);
+  padding: 0 38px 0 42px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.86rem;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field__control::placeholder {
+  color: #3c4664;
+  opacity: 1;
+}
+
+.field__control:focus {
+  outline: none;
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 3px rgba(248, 195, 26, 0.35);
+}
+
+/* Campos de texto: fondo ligeramente gris como en el diseño */
+.field__control--soft {
+  background: #eef1f7;
+}
+
+/* Selects / fecha con flecha */
+.field--select::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--field-h) / 2 - 6px);
+  right: 16px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+select.field__control:invalid {
+  color: #3c4664;
+}
+
+select.field__control option {
+  color: var(--ink);
+}
+
+/* Fecha: muestra "Fecha" como texto guía mientras está vacía */
+.field__control[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.field__ghost {
+  position: absolute;
+  top: 0;
+  left: 42px;
+  line-height: var(--field-h);
+  font-size: 0.86rem;
+  color: #3c4664;
+  pointer-events: none;
+  display: none;
+}
+
+.field__control[type="date"]:invalid:not(:focus) {
+  color: transparent;
+}
+
+.field__control[type="date"]:invalid:not(:focus) + .field__ghost {
+  display: block;
+}
+
+/* Errores */
+.field__control[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.field__error {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.74rem;
+  color: var(--danger);
+}
+
+.field__error:empty {
+  display: none;
+}
+
+.booking__submit {
+  margin-top: 6px;
+  border-radius: var(--radius-sm);
+}
+
+.booking__status {
+  min-height: 1em;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--gold-400);
+}
+
+.booking__status:empty {
+  display: none;
+}
+
+.booking__submit {
+  min-height: calc(var(--field-h) + 6px);
+}

@@ -1,0 +1,496 @@
+/* ==========================================================================
+   Componente: barra de navegación clara (escritorio) + panel lateral (móvil)
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: clamp(8px, 1.3vh, 16px) 0;
+  transition: padding 0.3s var(--ease);
+}
+
+/* Fondo que aparece al hacer scroll. Va en un pseudo-elemento porque
+   backdrop-filter en el header rompería el panel móvil (position: fixed). */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 24px rgba(10, 31, 74, 0.1);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.site-header.is-scrolled {
+  padding: 8px 0;
+}
+
+.site-header.is-scrolled::before {
+  opacity: 1;
+}
+
+.navbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 30px);
+}
+
+/* Marca */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand__logo {
+  width: clamp(42px, 5.2vh, 56px);
+  height: clamp(42px, 5.2vh, 56px);
+  filter: drop-shadow(0 3px 6px rgba(160, 110, 0, 0.3));
+}
+
+.brand__name {
+  display: block;
+  font-size: clamp(1.05rem, 1.2vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.brand__tag {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  opacity: 0.85;
+}
+
+.navbar__divider {
+  width: 1.5px;
+  height: 34px;
+  background: #c9d1e3;
+}
+
+/* Navegación */
+.nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.nav__head {
+  display: none;
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 4px 18px rgba(10, 31, 74, 0.06);
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px clamp(12px, 1.1vw, 20px);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav__link .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.nav__link:hover {
+  background: rgba(10, 31, 74, 0.06);
+}
+
+.nav__link.is-active {
+  background: linear-gradient(180deg, var(--gold-400), var(--gold-500));
+  color: var(--navy-900);
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(248, 195, 26, 0.35);
+}
+
+.nav__toggle[aria-expanded="true"] {
+  background: rgba(10, 31, 74, 0.08);
+}
+
+.nav__chevron {
+  width: 16px !important;
+  height: 16px !important;
+  transition: transform 0.25s var(--ease);
+}
+
+.nav__toggle[aria-expanded="true"] .nav__chevron {
+  transform: rotate(180deg);
+}
+
+/* Submenú (desplegable de escritorio) */
+.nav__item--dropdown {
+  position: relative;
+}
+
+.nav__item--dropdown::after {
+  /* puente invisible para no perder el hover entre botón y menú */
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 18px;
+}
+
+.nav__submenu {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 50%;
+  z-index: 2;
+  min-width: 230px;
+  margin: 0;
+  padding: 10px;
+  list-style: none;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.2s, transform 0.25s var(--ease), visibility 0.2s;
+}
+
+.nav__submenu::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--surface);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.nav__toggle[aria-expanded="true"] + .nav__submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.nav__submenu li + li {
+  margin-top: 6px;
+}
+
+.submenu__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #f6f8fc;
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.submenu__link:hover {
+  background: var(--blue-100);
+}
+
+.submenu__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--blue-100);
+  color: var(--navy-800);
+}
+
+.submenu__icon--gold {
+  background: var(--gold-100);
+  color: var(--gold-600);
+}
+
+.submenu__icon .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.submenu__arrow {
+  width: 16px !important;
+  height: 16px !important;
+  margin-left: auto;
+}
+
+/* Botones de contacto */
+.nav__cta-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav__cta-wrap .btn {
+  min-height: 46px;
+  padding: 8px 22px;
+  white-space: nowrap;
+}
+
+.nav__burger,
+.nav__close {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.nav__burger {
+  background: var(--navy-800);
+  color: #fff;
+}
+
+.nav__close {
+  background: none;
+  color: var(--ink);
+}
+
+.nav__burger .icon,
+.nav__close .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.nav-backdrop {
+  display: none;
+}
+
+/* ---------- Solo escritorio ---------- */
+@media (min-width: 1081px) {
+  /* Como en el diseño: solo el enlace activo lleva ícono */
+  .nav__link:not(.is-active) > .icon:not(.nav__chevron) {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (min-width: 1081px) {
+  .nav__item--dropdown:hover .nav__submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Pantallas medianas: no cabe el teléfono, se queda el botón de WhatsApp */
+@media (max-width: 1320px) and (min-width: 1081px) {
+  .nav__phone {
+    display: none;
+  }
+
+  .navbar__divider {
+    display: none;
+  }
+}
+
+/* ---------- Tablet y móvil: panel lateral claro ---------- */
+@media (max-width: 1080px) {
+  .navbar {
+    justify-content: space-between;
+  }
+
+  .navbar__divider {
+    display: none;
+  }
+
+  .nav__burger,
+  .nav__close {
+    display: grid;
+  }
+
+  .nav {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 120;
+    width: min(320px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 18px 14px;
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    visibility: hidden;
+    transform: translateX(calc(100% + 24px));
+    transition: transform 0.35s var(--ease), visibility 0.35s;
+  }
+
+  .nav.is-open {
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px 6px;
+  }
+
+  .nav__head .brand__logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav__head .brand__name {
+    font-size: 1rem;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .nav__list > li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .nav__link {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+  }
+
+  .nav__toggle[aria-expanded="true"] {
+    background: none;
+  }
+
+  .nav__chevron {
+    margin-left: auto;
+  }
+
+  .nav__item--dropdown::after {
+    display: none;
+  }
+
+  .nav__submenu {
+    position: static;
+    display: none;
+    min-width: 0;
+    padding: 0 0 8px 28px;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav__submenu::before {
+    display: none;
+  }
+
+  .nav__toggle[aria-expanded="true"] + .nav__submenu {
+    display: block;
+    transform: none;
+  }
+
+  .nav__submenu li + li {
+    margin-top: 0;
+  }
+
+  .submenu__link {
+    padding: 7px 10px;
+    background: none;
+    font-size: 0.86rem;
+    font-weight: 500;
+  }
+
+  .submenu__icon,
+  .submenu__icon--gold {
+    width: auto;
+    height: auto;
+    background: none;
+  }
+
+  .submenu__icon .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .submenu__arrow {
+    display: none;
+  }
+
+  .nav__cta-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding-top: 4px;
+  }
+
+  .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(5, 15, 38, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+  }
+
+  .nav-backdrop.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar .brand__logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .navbar .brand__name {
+    font-size: 1rem;
+  }
+}

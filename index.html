@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JuanPa Uribe | Agente de Seguros · Billions Capital</title>
+  <meta name="description" content="JuanPa Uribe, asesor certificado en seguros de auto, vida, hogar, gastos médicos y retiro. Agenda tu asesoría personalizada.">
+  <meta name="theme-color" content="#0a1f4a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JuanPa Uribe | Agente de Seguros">
+  <meta property="og:description" content="Protege lo que más te importa con asesoría personalizada y las mejores opciones del mercado.">
+  <meta property="og:image" content="assets/img/asesor.webp">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Poppins:wght@400;500;600;700;800&display=swap">
+
+  <!-- Estilos por capas: base -> componentes -> secciones -->
+  <link rel="stylesheet" href="assets/css/base/tokens.css">
+  <link rel="stylesheet" href="assets/css/base/base.css">
+  <link rel="stylesheet" href="assets/css/components/buttons.css">
+  <link rel="stylesheet" href="assets/css/components/navbar.css">
+  <link rel="stylesheet" href="assets/css/components/service-card.css">
+  <link rel="stylesheet" href="assets/css/components/booking-form.css">
+  <link rel="stylesheet" href="assets/css/components/quote-modal.css">
+  <link rel="stylesheet" href="assets/css/components/chat-widget.css">
+  <link rel="stylesheet" href="assets/css/sections/hero.css">
+  <link rel="stylesheet" href="assets/css/sections/main.css">
+</head>
+<body>
+  <!-- Íconos (sprite SVG reutilizable con <use href="#i-...">) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.53l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-calendar-days" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></symbol>
+    <symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-3M12 17V9M16 17v-6M20 17V5"/></symbol>
+    <symbol id="i-family" viewBox="0 0 24 24"><circle cx="7" cy="6" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="12" cy="12" r="2"/><path d="M3 21v-5a4 4 0 0 1 8 0M13 21v-5a4 4 0 0 1 8 0M9.5 21v-2.5a2.5 2.5 0 0 1 5 0V21"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.02.94l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.94"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/><path d="m12 5 .9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 7.1l2-.3z"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== NAVEGACIÓN ===================== -->
+  <header class="site-header" data-site-header>
+    <div class="container navbar">
+      <a class="brand" href="#inicio" aria-label="Billions Capital, ir al inicio">
+        <img class="brand__logo" src="assets/img/logo.svg" alt="" width="52" height="52">
+        <span>
+          <span class="brand__name">BILLIONS CAPITAL</span>
+          <span class="brand__tag">FINANCIAL SERVICES</span>
+        </span>
+      </a>
+      <span class="navbar__divider" aria-hidden="true"></span>
+
+      <nav class="nav" id="menu-principal" aria-label="Principal" data-nav>
+        <div class="nav__head">
+          <span class="brand">
+            <img class="brand__logo" src="assets/img/logo.svg" alt="" width="40" height="40">
+            <span>
+              <span class="brand__name">BILLIONS CAPITAL</span>
+              <span class="brand__tag">FINANCIAL SERVICES</span>
+            </span>
+          </span>
+          <button class="nav__close" type="button" aria-label="Cerrar menú" data-nav-close>
+            <svg class="icon"><use href="#i-close"/></svg>
+          </button>
+        </div>
+
+        <ul class="nav__list">
+          <li><a class="nav__link is-active" href="#inicio" aria-current="true"><svg class="icon"><use href="#i-home"/></svg>Inicio</a></li>
+          <li class="nav__item--dropdown">
+            <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="submenu-servicios" data-submenu-toggle>
+              <svg class="icon"><use href="#i-layers"/></svg>Servicios<svg class="icon nav__chevron"><use href="#i-chevron"/></svg>
+            </button>
+            <ul class="nav__submenu" id="submenu-servicios">
+              <li><a class="submenu__link" href="#agenda" data-open-quote data-service="Seguro de Auto"><span class="submenu__icon"><svg class="icon"><use href="#i-car"/></svg></span>Seguro de Auto<svg class="icon submenu__arrow"><use href="#i-arrow"/></svg></a></li>
+              <li><a class="submenu__link" href="#agenda" data-open-quote data-service="Seguro de Vida"><span class="submenu__icon submenu__icon--gold"><svg class="icon"><use href="#i-heart-pulse"/></svg></span>Seguro de Vida<svg class="icon submenu__arrow"><use href="#i-arrow"/></svg></a></li>
+              <li><a class="submenu__link" href="#agenda" data-open-quote data-service="Retiro"><span class="submenu__icon submenu__icon--gold"><svg class="icon"><use href="#i-chart"/></svg></span>Retiro<svg class="icon submenu__arrow"><use href="#i-arrow"/></svg></a></li>
+            </ul>
+          </li>
+          <li><a class="nav__link" href="#cotizadores"><svg class="icon"><use href="#i-calculator"/></svg>Cotizadores</a></li>
+          <li><a class="nav__link" href="#agenda"><svg class="icon"><use href="#i-calendar"/></svg>Agenda</a></li>
+          <li><a class="nav__link" href="#nosotros"><svg class="icon"><use href="#i-users"/></svg>Nosotros</a></li>
+          <li><a class="nav__link" href="#contacto"><svg class="icon"><use href="#i-mail"/></svg>Contacto</a></li>
+        </ul>
+
+        <div class="nav__cta-wrap">
+          <a class="btn btn--navy nav__phone" href="tel:+525513530478">
+            <svg class="icon"><use href="#i-phone"/></svg><span data-phone-text>55 1353 0478</span>
+          </a>
+          <a class="btn btn--gold nav__wa" href="https://wa.me/525513530478" target="_blank" rel="noopener" data-whatsapp-link>
+            <svg class="icon"><use href="#i-whatsapp"/></svg>WhatsApp
+          </a>
+        </div>
+      </nav>
+
+      <button class="nav__burger" type="button" aria-label="Abrir menú" aria-controls="menu-principal" aria-expanded="false" data-nav-open>
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+    <div class="nav-backdrop" data-nav-backdrop></div>
+  </header>
+
+  <main id="contenido">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <figure class="hero__media">
+        <img src="assets/img/asesor.webp" alt="JuanPa Uribe, agente de seguros" width="1268" height="1240" fetchpriority="high">
+        <!-- Escudo de cristal del diseño -->
+        <svg class="hero__shield" viewBox="0 0 200 240" aria-hidden="true">
+          <defs>
+            <linearGradient id="shield-glass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/>
+              <stop offset=".55" stop-color="#dbe7fb" stop-opacity=".45"/>
+              <stop offset="1" stop-color="#9fbcf0" stop-opacity=".35"/>
+            </linearGradient>
+            <linearGradient id="shield-edge" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset="1" stop-color="#6f97e6"/>
+            </linearGradient>
+          </defs>
+          <path d="M100 8 186 40v72c0 58-38 98-86 120C52 210 14 170 14 112V40z" fill="url(#shield-glass)" stroke="url(#shield-edge)" stroke-width="5"/>
+          <path d="M100 26 170 52v60c0 48-31 82-70 101-39-19-70-53-70-101V52z" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2"/>
+          <path d="m62 118 28 28 52-58" fill="none" stroke="#3f6fd1" stroke-opacity=".75" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </figure>
+
+      <svg class="hero__swoosh" viewBox="0 0 400 640" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="swoosh-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffd43b"/><stop offset="1" stop-color="#ffb300"/>
+          </linearGradient>
+          <linearGradient id="swoosh-navy" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1a3d9e"/><stop offset="1" stop-color="#06184d"/>
+          </linearGradient>
+        </defs>
+        <path d="M400 0V70C385 210 330 280 60 330 300 255 352 150 368 0z" fill="url(#swoosh-gold)"/>
+        <path d="M400 100C388 230 330 305 80 362 280 345 350 400 400 470z" fill="url(#swoosh-navy)"/>
+        <path d="M400 470C340 410 250 375 70 372 250 395 330 445 400 520z" fill="url(#swoosh-gold)" opacity=".9"/>
+      </svg>
+
+      <p class="hero__tagline" aria-hidden="true">
+        <span>Tu tranquilidad,</span>
+        <span>nuestra <em>prioridad</em></span>
+        <svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M2 10C60 2 140 2 198 6" fill="none" stroke="#f8c31a" stroke-width="3" stroke-linecap="round"/></svg>
+      </p>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <span class="badge"><svg class="icon"><use href="#i-shield"/></svg>Asesor Certificado</span>
+          <h1 class="hero__title" id="hero-title">JuanPa <span>Uribe</span></h1>
+          <p class="hero__subtitle">Agente de Seguros</p>
+          <p class="hero__lead">Protege lo que más te importa con asesoría personalizada y las mejores opciones del mercado.</p>
+
+          <ul class="hero__features">
+            <li class="hero__feature"><svg class="icon icon--solid"><use href="#i-shield"/></svg><span>Seguros<small>para ti y tu familia</small></span></li>
+            <li class="hero__feature"><svg class="icon"><use href="#i-chart"/></svg><span>Planes a tu medida</span></li>
+            <li class="hero__feature"><svg class="icon"><use href="#i-handshake"/></svg><span>Acompañamiento<small>en todo momento</small></span></li>
+          </ul>
+
+          <div class="hero__actions">
+            <a class="btn btn--gold btn--lg" href="#agenda" data-open-quote><svg class="icon"><use href="#i-calendar-days"/></svg>Agendar asesoría<svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--outline btn--lg" href="https://wa.me/525513530478" target="_blank" rel="noopener" data-whatsapp-link><svg class="icon"><use href="#i-whatsapp"/></svg>Chat por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <svg class="hero__wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 60C380 95 900 85 1440 0V90H0z" fill="#f7f9fc"/>
+      </svg>
+    </section>
+
+    <!-- ===================== SERVICIOS + AGENDA ===================== -->
+    <div class="container main-grid">
+      <section class="services" id="servicios" aria-labelledby="servicios-title">
+        <header class="section-head">
+          <h2 class="section-title" id="servicios-title">Nuestros <span>Servicios</span></h2>
+          <p class="section-text">Encuentra la mejor protección con soluciones confiables y accesibles.</p>
+        </header>
+
+        <div class="services__grid" id="cotizadores">
+          <article class="service-card">
+            <img class="service-card__media" src="assets/img/servicio-auto.jpg" alt="" width="302" height="160" loading="lazy">
+            <span class="service-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-car"/></svg></span>
+            <div class="service-card__body">
+              <h3 class="service-card__title">Seguro de Auto</h3>
+              <p class="service-card__text">Cuida tu vehículo y conduce con confianza.</p>
+              <a class="service-card__link" href="#agenda" data-open-quote data-service="Seguro de Auto">Cotizar ahora<svg class="icon"><use href="#i-arrow"/></svg><span class="sr-only"> seguro de auto</span></a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img class="service-card__media" src="assets/img/servicio-vida.jpg" alt="" width="302" height="160" loading="lazy">
+            <span class="service-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-family"/></svg></span>
+            <div class="service-card__body">
+              <h3 class="service-card__title">Seguro de Vida</h3>
+              <p class="service-card__text">Protege a tu familia hoy y siempre.</p>
+              <a class="service-card__link" href="#agenda" data-open-quote data-service="Seguro de Vida">Cotizar ahora<svg class="icon"><use href="#i-arrow"/></svg><span class="sr-only"> seguro de vida</span></a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img class="service-card__media" src="assets/img/servicio-hogar.jpg" alt="" width="302" height="160" loading="lazy">
+            <span class="service-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-home"/></svg></span>
+            <div class="service-card__body">
+              <h3 class="service-card__title">Seguro de Hogar</h3>
+              <p class="service-card__text">Tu patrimonio siempre seguro.</p>
+              <a class="service-card__link" href="#agenda" data-open-quote data-service="Seguro de Hogar">Cotizar ahora<svg class="icon"><use href="#i-arrow"/></svg><span class="sr-only"> seguro de hogar</span></a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img class="service-card__media" src="assets/img/servicio-gastos-medicos.jpg" alt="" width="296" height="160" loading="lazy">
+            <span class="service-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-heart-pulse"/></svg></span>
+            <div class="service-card__body">
+              <h3 class="service-card__title">Seguros de Gastos Médicos</h3>
+              <p class="service-card__text">Tu salud en las mejores manos.</p>
+              <a class="service-card__link" href="#agenda" data-open-quote data-service="Gastos Médicos">Cotizar ahora<svg class="icon"><use href="#i-arrow"/></svg><span class="sr-only"> seguro de gastos médicos</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <aside class="booking" id="agenda" aria-labelledby="agenda-title">
+        <div class="booking__head">
+          <svg class="icon" aria-hidden="true"><use href="#i-calendar-days"/></svg>
+          <div>
+            <h2 class="booking__title" id="agenda-title">Agenda tu asesoría</h2>
+            <p class="booking__text">Selecciona el servicio, fecha y horario que mejor se ajuste a ti.</p>
+          </div>
+        </div>
+
+        <form class="booking__form" novalidate data-booking-form>
+          <div class="field field--select">
+            <label class="sr-only" for="f-service">Servicio</label>
+            <svg class="icon field__icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <select class="field__control" id="f-service" name="service" required aria-describedby="e-service">
+              <option value="" disabled selected>Selecciona un servicio</option>
+              <option>Seguro de Auto</option>
+              <option>Seguro de Vida</option>
+              <option>Seguro de Hogar</option>
+              <option>Gastos Médicos</option>
+              <option>Retiro</option>
+            </select>
+            <small class="field__error" id="e-service" data-error-for="service"></small>
+          </div>
+
+          <div class="field field--select">
+            <label class="sr-only" for="f-date">Fecha</label>
+            <svg class="icon field__icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+            <input class="field__control" id="f-date" name="date" type="date" required aria-describedby="e-date">
+            <span class="field__ghost" aria-hidden="true">Fecha</span>
+            <small class="field__error" id="e-date" data-error-for="date"></small>
+          </div>
+
+          <div class="field field--select">
+            <label class="sr-only" for="f-time">Horario</label>
+            <svg class="icon field__icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            <select class="field__control" id="f-time" name="time" required aria-describedby="e-time">
+              <option value="" disabled selected>Horario</option>
+              <option>09:00 a.m.</option>
+              <option>10:00 a.m.</option>
+              <option>11:00 a.m.</option>
+              <option>12:00 p.m.</option>
+              <option>01:00 p.m.</option>
+              <option>04:00 p.m.</option>
+              <option>05:00 p.m.</option>
+              <option>06:00 p.m.</option>
+            </select>
+            <small class="field__error" id="e-time" data-error-for="time"></small>
+          </div>
+
+          <div class="field">
+            <label class="sr-only" for="f-name">Nombre completo</label>
+            <svg class="icon field__icon" aria-hidden="true"><use href="#i-user"/></svg>
+            <input class="field__control field__control--soft" id="f-name" name="name" type="text" placeholder="Nombre completo" autocomplete="name" required aria-describedby="e-name">
+            <small class="field__error" id="e-name" data-error-for="name"></small>
+          </div>
+
+          <div class="field">
+            <label class="sr-only" for="f-email">Correo electrónico</label>
+            <svg class="icon field__icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            <input class="field__control field__control--soft" id="f-email" name="email" type="email" placeholder="Correo electrónico" autocomplete="email" required aria-describedby="e-email">
+            <small class="field__error" id="e-email" data-error-for="email"></small>
+          </div>
+
+          <div class="field">
+            <label class="sr-only" for="f-phone">WhatsApp</label>
+            <svg class="icon field__icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            <input class="field__control field__control--soft" id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="WhatsApp" autocomplete="tel" required aria-describedby="e-phone">
+            <small class="field__error" id="e-phone" data-error-for="phone"></small>
+          </div>
+
+          <button class="btn btn--gold btn--block booking__submit" type="submit">
+            <svg class="icon" aria-hidden="true" style="fill:currentColor"><use href="#i-send"/></svg>Confirmar asesoría
+          </button>
+          <p class="booking__status" role="status" aria-live="polite" data-form-status></p>
+        </form>
+      </aside>
+    </div>
+
+    <!-- ===================== CIFRAS ===================== -->
+    <section class="stats" id="nosotros" aria-label="Por qué elegirnos">
+      <svg class="stats__corner" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M160 10C120 40 80 75 20 100H160z" fill="#f8c31a"/>
+        <path d="M160 40C130 65 100 85 70 100H160z" fill="#ffd84d" opacity=".6"/>
+      </svg>
+      <ul class="container stats__list">
+        <li class="stat"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg><p><strong>+10 años</strong><span>de experiencia</span></p></li>
+        <li class="stat"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><p><strong>+500</strong><span>clientes asesorados</span></p></li>
+        <li class="stat"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><p><strong>Asesoría 100%</strong><span>personalizada</span></p></li>
+        <li class="stat"><svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg><p><strong>Acompañamiento</strong><span>en todo momento</span></p></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ===================== CONTACTO ===================== -->
+  <footer class="footer" id="contacto">
+    <div class="container footer__inner">
+      <span class="brand">
+        <img class="brand__logo" src="assets/img/logo.svg" alt="" width="40" height="40">
+        <span>
+          <span class="brand__name">BILLIONS CAPITAL</span>
+          <span class="brand__tag">FINANCIAL SERVICES</span>
+        </span>
+      </span>
+      <ul class="footer__contact">
+        <li><a href="https://wa.me/525513530478" target="_blank" rel="noopener" data-whatsapp-link><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp <span data-phone-text>55 1353 0478</span></a></li>
+        <li><a href="tel:+525513530478"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Llamar</a></li>
+        <li><a href="#agenda" data-open-quote><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Agendar asesoría</a></li>
+      </ul>
+      <p>© <span data-year>2026</span> JuanPa Uribe · Billions Capital</p>
+    </div>
+  </footer>
+
+  <!-- ===================== SOLICITA TU COTIZACIÓN (ventana) ===================== -->
+  <dialog class="quote" id="cotizar" aria-labelledby="quote-title" data-quote>
+    <div class="quote__card">
+      <aside class="quote__side">
+        <div class="quote__brand">
+          <img src="assets/img/logo.svg" alt="" width="64" height="64">
+          <span>
+            <span class="quote__brand-name">BILLIONS CAPITAL</span>
+            <span class="quote__brand-tag">FINANCIAL SERVICES</span>
+          </span>
+        </div>
+        <h2 class="quote__title" id="quote-title">Solicita tu <span>cotización</span></h2>
+        <span class="quote__rule" aria-hidden="true"></span>
+        <p class="quote__intro">Completa el formulario y un asesor se pondrá en contacto contigo para ofrecerte la mejor opción.</p>
+        <ul class="quote__tiles" aria-hidden="true">
+          <li class="quote__tile"><svg class="icon"><use href="#i-car"/></svg>Auto</li>
+          <li class="quote__tile"><svg class="icon"><use href="#i-heart"/></svg>Vida</li>
+          <li class="quote__tile"><svg class="icon"><use href="#i-chart"/></svg>Retiro</li>
+        </ul>
+        <svg class="quote__swoosh" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 90C120 70 260 40 400 0V22C270 55 140 80 40 90z" fill="#ffc20e"/>
+          <path d="M0 90C150 78 290 60 400 34V90z" fill="#ffd43b" opacity=".35"/>
+        </svg>
+      </aside>
+
+      <div class="quote__main">
+        <button class="quote__close" type="button" aria-label="Cerrar" data-quote-close>
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+
+        <ol class="stepper" aria-label="Pasos">
+          <li class="stepper__item is-current" data-step-indicator="1" aria-current="step"><span class="stepper__num">1</span><span class="stepper__label">Tus datos</span></li>
+          <li class="stepper__line" aria-hidden="true"></li>
+          <li class="stepper__item" data-step-indicator="2"><span class="stepper__num">2</span><span class="stepper__label">Detalles del servicio</span></li>
+          <li class="stepper__line" aria-hidden="true"></li>
+          <li class="stepper__item" data-step-indicator="3"><span class="stepper__num">3</span><span class="stepper__label">Confirmación</span></li>
+        </ol>
+
+        <form novalidate data-quote-form>
+          <!-- Paso 1: datos de contacto y servicios -->
+          <fieldset class="quote__step" data-step="1">
+            <legend class="sr-only">Paso 1: tus datos</legend>
+            <div class="quote__section">
+              <span class="quote__section-icon"><svg class="icon"><use href="#i-user"/></svg></span>
+              <div>
+                <h3>Tus datos de contacto</h3>
+                <p>Necesitamos tu información para brindarte una asesoría personalizada.</p>
+              </div>
+            </div>
+
+            <div class="quote__grid">
+              <div class="qfield">
+                <label class="qfield__label" for="q-name">Nombre completo <b>*</b></label>
+                <div class="qfield__box">
+                  <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
+                  <input class="qfield__control" id="q-name" name="name" type="text" placeholder="Ej. Juan Pablo Uribe" autocomplete="name" required>
+                </div>
+                <small class="qfield__error" data-error-for="name"></small>
+              </div>
+              <div class="qfield">
+                <label class="qfield__label" for="q-phone">Teléfono / WhatsApp <b>*</b></label>
+                <div class="qfield__box">
+                  <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                  <input class="qfield__control" id="q-phone" name="phone" type="tel" inputmode="tel" placeholder="Ej. 55 1353 0478" autocomplete="tel" required>
+                </div>
+                <small class="qfield__error" data-error-for="phone"></small>
+              </div>
+              <div class="qfield">
+                <label class="qfield__label" for="q-email">Correo electrónico <b>*</b></label>
+                <div class="qfield__box">
+                  <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                  <input class="qfield__control" id="q-email" name="email" type="email" placeholder="Ej. jp.uribe@ejemplo.com" autocomplete="email" required>
+                </div>
+                <small class="qfield__error" data-error-for="email"></small>
+              </div>
+              <div class="qfield">
+                <label class="qfield__label" for="q-state">Ciudad / Estado <b>*</b></label>
+                <div class="qfield__box qfield__box--select">
+                  <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+                  <select class="qfield__control" id="q-state" name="state" required>
+                    <option value="" disabled selected>Selecciona una opción</option>
+                    <option>Ciudad de México</option>
+                    <option>Estado de México</option>
+                    <option>Aguascalientes</option>
+                    <option>Baja California</option>
+                    <option>Baja California Sur</option>
+                    <option>Campeche</option>
+                    <option>Chiapas</option>
+                    <option>Chihuahua</option>
+                    <option>Coahuila</option>
+                    <option>Colima</option>
+                    <option>Durango</option>
+                    <option>Guanajuato</option>
+                    <option>Guerrero</option>
+                    <option>Hidalgo</option>
+                    <option>Jalisco</option>
+                    <option>Michoacán</option>
+                    <option>Morelos</option>
+                    <option>Nayarit</option>
+                    <option>Nuevo León</option>
+                    <option>Oaxaca</option>
+                    <option>Puebla</option>
+                    <option>Querétaro</option>
+                    <option>Quintana Roo</option>
+                    <option>San Luis Potosí</option>
+                    <option>Sinaloa</option>
+                    <option>Sonora</option>
+                    <option>Tabasco</option>
+                    <option>Tamaulipas</option>
+                    <option>Tlaxcala</option>
+                    <option>Veracruz</option>
+                    <option>Yucatán</option>
+                    <option>Zacatecas</option>
+                  </select>
+                </div>
+                <small class="qfield__error" data-error-for="state"></small>
+              </div>
+            </div>
+
+            <div class="quote__section">
+              <span class="quote__section-icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+              <div>
+                <h3>¿Qué servicio te interesa?</h3>
+                <p>Selecciona una o más opciones.</p>
+              </div>
+            </div>
+
+            <div class="quote__services" role="group" aria-label="Servicios de interés">
+              <label class="service-option"><input type="checkbox" name="services" value="Seguro de Auto"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg>Seguro de Auto<span class="service-option__check" aria-hidden="true"></span></label>
+              <label class="service-option"><input type="checkbox" name="services" value="Seguro de Vida"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Seguro de Vida<span class="service-option__check" aria-hidden="true"></span></label>
+              <label class="service-option"><input type="checkbox" name="services" value="Retiro"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Retiro<span class="service-option__check" aria-hidden="true"></span></label>
+              <label class="service-option"><input type="checkbox" name="services" value="Seguro de Hogar"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Seguro de Hogar<span class="service-option__check" aria-hidden="true"></span></label>
+              <label class="service-option"><input type="checkbox" name="services" value="Gastos Médicos"><svg class="icon" aria-hidden="true"><use href="#i-heart-pulse"/></svg>Gastos Médicos<span class="service-option__check" aria-hidden="true"></span></label>
+            </div>
+            <small class="qfield__error" data-error-for="services"></small>
+
+            <div class="qfield quote__block">
+              <label class="qfield__label" for="q-message"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>Mensaje adicional <small>(opcional)</small></label>
+              <textarea class="qfield__control" id="q-message" name="message" rows="3" maxlength="500" placeholder="Cuéntanos brevemente tus necesidades o dudas..."></textarea>
+              <span class="qfield__counter" data-quote-counter aria-live="polite">0 / 500</span>
+              <small class="qfield__error" data-error-for="message"></small>
+            </div>
+
+            <button class="btn btn--gold quote__submit" type="button" data-quote-next>
+              Continuar<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </fieldset>
+
+          <!-- Paso 2: fecha y horario -->
+          <fieldset class="quote__step" data-step="2" hidden>
+            <legend class="sr-only">Paso 2: detalles del servicio</legend>
+            <div class="quote__section">
+              <span class="quote__section-icon"><svg class="icon"><use href="#i-calendar-days"/></svg></span>
+              <div>
+                <h3>Detalles del servicio</h3>
+                <p>Elige cuándo quieres recibir tu asesoría.</p>
+              </div>
+            </div>
+            <p class="quote__summary" data-quote-summary></p>
+
+            <div class="quote__grid">
+              <div class="qfield">
+                <label class="qfield__label" for="q-date">Fecha <b>*</b></label>
+                <div class="qfield__box">
+                  <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+                  <input class="qfield__control" id="q-date" name="date" type="date" required>
+                </div>
+                <small class="qfield__error" data-error-for="date"></small>
+              </div>
+              <div class="qfield">
+                <label class="qfield__label" for="q-time">Horario <b>*</b></label>
+                <div class="qfield__box qfield__box--select">
+                  <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+                  <select class="qfield__control" id="q-time" name="time" required>
+                    <option value="" disabled selected>Selecciona un horario</option>
+                    <option>09:00 a.m.</option>
+                    <option>10:00 a.m.</option>
+                    <option>11:00 a.m.</option>
+                    <option>12:00 p.m.</option>
+                    <option>01:00 p.m.</option>
+                    <option>04:00 p.m.</option>
+                    <option>05:00 p.m.</option>
+                    <option>06:00 p.m.</option>
+                  </select>
+                </div>
+                <small class="qfield__error" data-error-for="time"></small>
+              </div>
+            </div>
+
+            <div class="quote__actions">
+              <button class="btn btn--outline" type="button" data-quote-back>Regresar</button>
+              <button class="btn btn--gold quote__submit" type="submit">
+                <svg class="icon" aria-hidden="true" style="fill:currentColor"><use href="#i-send"/></svg>Enviar solicitud
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- Paso 3: confirmación -->
+          <div class="quote__step quote__done" data-step="3" hidden>
+            <span class="quote__done-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <h3>¡Solicitud enviada!</h3>
+            <p>Abrimos WhatsApp con tu solicitud lista para enviar. JuanPa te contactará muy pronto para darte la mejor opción.</p>
+            <div class="quote__actions">
+              <button class="btn btn--outline" type="button" data-quote-resend><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Abrir WhatsApp de nuevo</button>
+              <button class="btn btn--gold" type="button" data-quote-close>Cerrar</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===================== ASISTENTE (CHAT) ===================== -->
+  <div class="chat" data-chat>
+    <section class="chat__panel" id="chat-panel" role="dialog" aria-labelledby="chat-title" hidden data-chat-panel>
+      <header class="chat__head">
+        <img class="chat__avatar" src="assets/img/logo.svg" alt="" width="40" height="40">
+        <div>
+          <p class="chat__title" id="chat-title">Asistente de JuanPa</p>
+          <p class="chat__status">En línea · responde al instante</p>
+        </div>
+        <button class="chat__close" type="button" aria-label="Cerrar asistente" data-chat-close>
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+      </header>
+      <div class="chat__log" role="log" aria-live="polite" data-chat-log></div>
+      <div class="chat__options" data-chat-options></div>
+      <form class="chat__form" data-chat-form>
+        <label class="sr-only" for="chat-input">Escribe tu pregunta</label>
+        <input class="chat__input" id="chat-input" name="message" type="text" placeholder="Escribe tu pregunta..." autocomplete="off" maxlength="300">
+        <button class="chat__send" type="submit" aria-label="Enviar"><svg class="icon"><use href="#i-send"/></svg></button>
+      </form>
+    </section>
+    <button class="chat__launcher" type="button" aria-label="Abrir asistente virtual" aria-controls="chat-panel" aria-expanded="false" data-chat-toggle>
+      <svg class="icon icon--open" aria-hidden="true"><use href="#i-chat"/></svg>
+      <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+
+  <!-- Scripts por capas (orden importa): config -> dominio -> aplicación -> infraestructura -> UI -> composición -->
+  <script src="assets/js/config/site.config.js" defer></script>
+  <script src="assets/js/config/chatbot.knowledge.js" defer></script>
+  <script src="assets/js/domain/validators.js" defer></script>
+  <script src="assets/js/domain/appointment.js" defer></script>
+  <script src="assets/js/domain/quoteRequest.js" defer></script>
+  <script src="assets/js/domain/chatbot.js" defer></script>
+  <script src="assets/js/application/scheduleAppointment.js" defer></script>
+  <script src="assets/js/application/requestQuote.js" defer></script>
+  <script src="assets/js/infrastructure/whatsappNotifier.js" defer></script>
+  <script src="assets/js/ui/navbar.js" defer></script>
+  <script src="assets/js/ui/bookingForm.js" defer></script>
+  <script src="assets/js/ui/quoteModal.js" defer></script>
+  <script src="assets/js/ui/chatWidget.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Tokens de diseño: único lugar para colores, tipografía, radios y sombras.
+   Cambiar la marca = cambiar este archivo.
+   ========================================================================== */
+:root {
+  /* Marca */
+  /* Marca (tonos vivos) */
+  --navy-950: #03103a;
+  --navy-900: #06184d;
+  --navy-800: #0a2263;
+  --navy-700: #12307f;
+  --blue-600: #1d4fd1;
+  --blue-100: #e6eeff;
+  --gold-600: #eaa600;
+  --gold-500: #ffc20e;
+  --gold-400: #ffd43b;
+  --gold-100: #fff4cc;
+  --green-600: #158a35;
+  --green-500: #22a447;
+
+  /* Neutros */
+  --ink: #0a1d52;
+  --text: #2b3550;
+  --muted: #5d6782;
+  --line: #e3e8f2;
+  --surface: #ffffff;
+  --page: #f7f9fc;
+  --on-dark: #e7ecf7;
+  --on-dark-muted: #c3cde4;
+  --danger: #ffb4a8;
+
+  /* Tipografía */
+  --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-script: "Kaushan Script", "Brush Script MT", cursive;
+
+  /* Forma */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 10px rgba(10, 31, 74, 0.08);
+  --shadow: 0 12px 30px rgba(10, 31, 74, 0.12);
+  --shadow-lg: 0 22px 50px rgba(5, 15, 38, 0.28);
+
+  /* Layout */
+  /* Ancho casi completo como en el diseño (márgenes ~6% a los lados) */
+  --container: 2000px;
+  --gutter: clamp(16px, 6.5vw, 150px);
+
+  /* Alturas que dependen de la pantalla: en escritorio la portada, los servicios,
+     la agenda y las cifras caben en una sola pantalla, como en el diseño. */
+  --hero-h: clamp(420px, 52vh, 720px);
+  --card-img-h: clamp(68px, 8.6vh, 150px);
+  --field-h: clamp(32px, 3.6vh, 46px);
+  --band-pad: clamp(10px, 1.5vh, 30px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
