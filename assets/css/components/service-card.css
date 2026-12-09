@@ -22,6 +22,13 @@
   height: var(--card-img-h);
   width: 100%;
   object-fit: cover;
+  /* Punto de enfoque por foto (style="--focus: x y" en el HTML) */
+  object-position: var(--focus, center);
+  transition: transform 0.4s var(--ease);
+}
+
+.service-card:hover .service-card__media {
+  transform: scale(1.04);
 }
 
 .service-card__icon {

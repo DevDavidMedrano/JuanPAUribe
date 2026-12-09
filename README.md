@@ -55,14 +55,15 @@ node --test
 
 - `asesor.webp`: foto de JuanPa (original en `Inf/4.webp`).
 - `edificio.jpg`: panel de la ventana de cotización, de Unsplash (`photo-1486406146926-c627a92ad1ab`).
+- `servicio-*.webp` (800×400, Unsplash): auto `1617469767053-d3b523a0b982`, vida `1609220136736-443140cffec6`,
+  hogar `1570129477492-45c003edd2be`, gastos médicos `1584982751601-97dcc096659c`. El encuadre de cada una se
+  ajusta con `style="--focus: x y"` en su `<img>`.
 - `fondo-oficina.jpg`: fondo del hero, de Unsplash (foto `photo-1604328698692-f76ea9498e76`).
   La licencia de Unsplash permite uso comercial gratis y sin atribución obligatoria.
   El desenfoque y el tono claro se aplican con CSS en `sections/hero.css`.
 
 ## Pendientes
 
-- Las fotos de las tarjetas (`servicio-*.jpg`) siguen **recortadas del mockup** (baja resolución).
-  Reemplázalas con el mismo nombre (≈ 800×320 px).
 - Para que el escudo quede *detrás* del asesor como en el diseño, hace falta su foto **sin fondo**
   (PNG/WebP transparente).
 - El logo es una recreación SVG (`assets/img/logo.svg`); si tienes el original, sustitúyelo.

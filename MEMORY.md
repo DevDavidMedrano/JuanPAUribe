@@ -37,6 +37,8 @@ Estado y decisiones del proyecto. Léelo junto con `AGENTS.md` antes de tocar na
   Gastos Médicos a los servicios (en el diseño solo Auto, Vida y Retiro) porque existen como tarjetas.
   La abren: "Agendar asesoría", "Cotizar ahora", el submenú de Servicios, el pie y el chatbot.
 - La tarjeta "Agenda tu asesoría" junto a los servicios se mantiene como en el diseño principal.
+- Fotos de las tarjetas: reemplazadas por fotos de Unsplash parecidas al diseño (WebP 800×400) porque las
+  recortadas del mockup se veían pixeladas. Altura de foto = `--card-img-h` (11.6vh).
 - v1.0 empaquetada en `Proyectos/JuanPAUribe v1.0.rar` para un compañero.
 - Repositorio **público** `DevDavidMedrano/JuanPAUribe` (rama `main`), elegido por el usuario sabiendo que incluye
   la foto y el teléfono de JuanPa y los diseños de `Inf/`.
@@ -45,7 +47,6 @@ Estado y decisiones del proyecto. Léelo junto con `AGENTS.md` antes de tocar na
 
 - Foto de JuanPa **sin fondo** para poner el escudo detrás de la persona como en el diseño. El auto mode bloqueó
   `@imgly/background-removal-node`; alternativa: el usuario la recorta con Paint ("Quitar fondo") y la deja en `Inf/`.
-- Fotos de las tarjetas de servicios: siguen recortadas del mockup (baja resolución).
 - Validar con JuanPa: horarios, textos del chatbot y cifras (+10 años, +500 clientes).
 - Hosting de la página: aún no definido (GitHub Pages es una opción, el repo ya es público).
 

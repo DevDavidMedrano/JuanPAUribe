@@ -51,7 +51,7 @@
   /* Alturas que dependen de la pantalla: en escritorio la portada, los servicios,
      la agenda y las cifras caben en una sola pantalla, como en el diseño. */
   --hero-h: clamp(420px, 52vh, 720px);
-  --card-img-h: clamp(68px, 8.6vh, 150px);
+  --card-img-h: clamp(84px, 11.6vh, 170px);
   --field-h: clamp(32px, 3.6vh, 46px);
   --band-pad: clamp(10px, 1.5vh, 30px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);

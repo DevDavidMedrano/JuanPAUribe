@@ -19,7 +19,7 @@
 
 .section-head {
   position: relative;
-  padding-top: clamp(10px, 1.4vh, 18px);
+  padding-top: clamp(8px, 0.9vh, 18px);
 }
 
 .section-head::before {
@@ -55,7 +55,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(12px, 1.2vw, 22px);
-  margin-top: clamp(10px, 1.6vh, 24px);
+  margin-top: clamp(8px, 1.2vh, 24px);
 }
 
 /* ---------- Cifras ---------- */
