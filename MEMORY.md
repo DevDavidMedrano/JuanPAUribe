@@ -39,6 +39,9 @@ Estado y decisiones del proyecto. Léelo junto con `AGENTS.md` antes de tocar na
 - La tarjeta "Agenda tu asesoría" junto a los servicios se mantiene como en el diseño principal.
 - Fotos de las tarjetas: reemplazadas por fotos de Unsplash parecidas al diseño (WebP 800×400) porque las
   recortadas del mockup se veían pixeladas. Altura de foto = `--card-img-h` (11.6vh).
+- Celular (≤520 px) más completo, parecido a escritorio: foto con curvas y frase en la portada, beneficios en
+  3 columnas, botones lado a lado, tarjetas de servicios de 2 en 2 y cifras en 2×2. Tablet (≤860) también
+  muestra curvas y frase.
 - v1.0 empaquetada en `Proyectos/JuanPAUribe v1.0.rar` para un compañero.
 - Repositorio **público** `DevDavidMedrano/JuanPAUribe` (rama `main`), elegido por el usuario sabiendo que incluye
   la foto y el teléfono de JuanPa y los diseños de `Inf/`.
